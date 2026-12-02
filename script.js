@@ -116,7 +116,7 @@ function ajouterAuPanier(id) {
   afficherPanier();
 }
 
-// Retire complètement un produit du panier
+// Retire complètement produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
     return l.id !== id;
