@@ -125,7 +125,7 @@ function retirerDuPanier(id) {
   afficherPanier();
 }
 
-// Vide tout le panier
+// Vide tout le panier.
 function viderPanier() {
   panier = [];
   afficherPanier();
