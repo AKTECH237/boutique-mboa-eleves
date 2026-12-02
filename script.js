@@ -131,7 +131,7 @@ function viderPanier() {
   afficherPanier();
 }
 
-// Calcule le total à payer
+// Calcule total à payer
 function calculerTotal() {
   let total = 0;
 
