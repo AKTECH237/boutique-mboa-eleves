@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="entete">
@@ -51,9 +51,13 @@
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
-        <button class="filtre" type="button" data-categorie="beauté" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
+        <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
       </div>
 
+      <div class="outils-catalogue">
+        <label for="recherche-produits">Rechercher un produit</label>
+        <input id="recherche-produits" type="search" placeholder="Ex. miel, savon, artisanat…">
+      </div>
       <div class="grille" id="grille-produits"></div>
     </section>
 
@@ -69,6 +73,17 @@
       </div>
 
       <ul class="panier__liste" id="liste-panier"></ul>
+      <section class="promo" aria-label="Code promotionnel">
+        <label for="code-promo">Code promo</label>
+        <div class="promo__ligne">
+          <input id="code-promo" type="text" placeholder="MBOA10">
+          <button class="bouton bouton--contour" id="appliquer-promo" type="button">Appliquer</button>
+        </div>
+        <p id="message-promo" class="message" aria-live="polite"></p>
+      </section>
+      <div class="panier__total" id="ligne-reduction" hidden>
+        <span>Réduction</span><strong id="montant-reduction">0 FCFA</strong>
+      </div>
 
       <div class="panier__total" aria-live="polite">
         <span>Total</span>
@@ -76,13 +91,34 @@
       </div>
 
       <button class="bouton bouton--contour" id="bouton-vider" type="button">Vider le panier</button>
+      <button class="bouton bouton--grand bouton-commande" id="ouvrir-commande" type="button" disabled>Passer commande</button>
     </aside>
   </main>
 
+  <section class="commande" id="section-commande" hidden>
+    <div class="commande__carte">
+      <button type="button" class="commande__fermer" id="fermer-commande" aria-label="Fermer">×</button>
+      <h2>Finaliser ma commande</h2>
+      <p>Renseignez vos informations pour confirmer votre commande.</p>
+      <form id="form-commande">
+        <div class="form-grid">
+          <label>Nom complet<input name="nom" required minlength="3" placeholder="Votre nom"></label>
+          <label>Téléphone<input name="telephone" required type="tel" pattern="[0-9 +()-]{8,}" placeholder="6XXXXXXXX"></label>
+          <label class="form-large">Adresse de livraison<input name="adresse" required placeholder="Quartier, rue, repère"></label>
+          <label>Ville<input name="ville" required value="Douala"></label>
+          <label>Mode de livraison<select name="livraison" required><option value="Standard">Standard</option><option value="Express">Express</option><option value="Retrait en boutique">Retrait en boutique</option></select></label>
+          <label class="form-large">Mode de paiement<select name="paiement" required><option value="Paiement à la livraison">Paiement à la livraison</option><option value="MTN Mobile Money (simulation)">MTN Mobile Money</option><option value="Orange Money (simulation)">Orange Money</option></select></label>
+        </div>
+        <div class="commande__resume" id="resume-commande"></div>
+        <button class="bouton bouton--grand" type="submit">Confirmer la commande</button>
+      </form>
+      <p id="confirmation-commande" class="confirmation" role="status"></p>
+    </div>
+  </section>
   <footer class="pied">
     <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA).</p>
   </footer>
 
-  <script src="scripts.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

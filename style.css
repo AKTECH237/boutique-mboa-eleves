@@ -603,3 +603,36 @@ body {
     animation: none;
   }
 }
+
+/* Fonctionnalités ajoutées : recherche, panier évolué, promotions et commande */
+.outils-catalogue { margin: 18px 0 22px; display: grid; gap: 7px; max-width: 420px; }
+.outils-catalogue label, .promo label { font-weight: 700; font-size: .9rem; }
+.outils-catalogue input, .promo input, .form-grid input, .form-grid select {
+  width: 100%; border: 1px solid var(--ligne); border-radius: 9px; padding: 11px 12px;
+  font: inherit; background: #fff; color: var(--encre);
+}
+.quantite { display: inline-flex; align-items: center; gap: 10px; margin-top: 7px; }
+.quantite button { border: 1px solid var(--ligne); background: var(--vert-pale); border-radius: 7px;
+  width: 27px; height: 27px; font-size: 1.1rem; cursor: pointer; color: var(--encre); }
+.promo { margin: 18px 0 10px; padding: 14px; border: 1px solid var(--ligne); border-radius: 10px; }
+.promo__ligne { display: flex; gap: 8px; margin-top: 7px; }
+.promo__ligne input { min-width: 0; }
+.message { color: var(--encre-douce); font-size: .88rem; }
+.bouton-commande { width: 100%; margin-top: 12px; }
+.bouton:disabled { opacity: .5; cursor: not-allowed; }
+.commande { position: fixed; inset: 0; z-index: 50; background: rgba(10,25,16,.68); padding: 22px; overflow-y: auto; }
+.commande__carte { position: relative; max-width: 680px; margin: 4vh auto; background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 20px 70px #0004; }
+.commande__carte h2 { margin-top: 0; }
+.commande__fermer { position: absolute; right: 16px; top: 12px; border: 0; background: transparent; font-size: 2rem; cursor: pointer; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+.form-grid label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
+.form-large { grid-column: 1 / -1; }
+.commande__resume { padding: 13px; background: var(--vert-pale); border-radius: 9px; margin-bottom: 16px; font-weight: 700; }
+.confirmation { color: var(--vert-fonce); font-weight: 700; line-height: 1.6; }
+@media (max-width: 560px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-large { grid-column: auto; }
+  .commande { padding: 10px; }
+  .commande__carte { padding: 22px 16px; }
+  .promo__ligne { flex-direction: column; }
+}
