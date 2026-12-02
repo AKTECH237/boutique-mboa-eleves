@@ -220,7 +220,7 @@ zoneFiltres.addEventListener("click", function (evenement) {
   afficherProduits();
 });
 
-// Clic sur « Ajouter »
+// Clic sur « Ajouter au panier»
 grilleProduits.addEventListener("click", function (evenement) {
   const bouton = evenement.target.closest("[data-id]");
   if (!bouton) {
